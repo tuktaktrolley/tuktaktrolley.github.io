@@ -4,265 +4,715 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Tuktak Trolley - Food, Travel and Lifestyle experiences. Discover places, flavours and stories.">
+<meta name="theme-color" content="#171714">
+<meta name="description" content="Tuktak Trolley — discovering food, places and experiences.">
 <title>Tuktak Trolley | Discover. Taste. Explore.</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#f7f5ef;--ink:#25271f;--muted:#77776e;--olive:#59634a;--accent:#bd7657;--line:#e5e0d6;--white:#fffefa}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.7}
-a{text-decoration:none;color:inherit}
-.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:10;background:#f7f5efed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font:700 27px 'Playfair Display',serif;letter-spacing:-1px}
-.logo span{color:var(--accent)}
-.links{display:flex;gap:27px;font-size:12px;text-transform:uppercase;letter-spacing:1px}
-.links a:hover{color:var(--accent)}
-.menu{display:none}
-.hero{padding:75px 0 90px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:65px}
-.eyebrow{color:var(--olive);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
-h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500}
-h1{font-size:clamp(55px,7vw,88px);line-height:1.02;letter-spacing:-3px;margin:20px 0}
-h1 em{color:var(--accent)}
-.hero p{max-width:480px;color:var(--muted);font-size:16px}
-.actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 22px;background:var(--ink);color:white;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;transition:.2s}
-.btn:hover{background:var(--olive)}
-.btn.outline{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-.hero-photo{height:490px;position:relative}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
-.photo-note{position:absolute;bottom:20px;left:-22px;background:var(--white);padding:15px 22px;font:17px 'Playfair Display',serif;box-shadow:0 8px 25px #0001}
-.ticker{background:var(--olive);color:white;text-align:center;padding:15px;font-size:11px;letter-spacing:3px;text-transform:uppercase}
-section{padding:85px 0}
-.heading{margin-bottom:35px}
-.heading h2{font-size:clamp(36px,5vw,52px);margin-top:8px;letter-spacing:-1px}
-.heading p{color:var(--muted);max-width:550px;margin-top:10px;font-size:14px}
-.about{background:#ebe8df}
-.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:center}
-.about-image{height:450px;overflow:hidden}
-.about-image img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
-.about-copy h2{font-size:43px;line-height:1.15;margin:12px 0 20px}
-.about-copy p{color:var(--muted);margin-bottom:14px}
-.stats{display:flex;gap:35px;margin-top:28px;flex-wrap:wrap}
-.stat strong{display:block;font:34px 'Playfair Display',serif;color:var(--olive)}
-.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-.brand-section{background:var(--white)}
-.brand-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.brand{min-height:92px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font:18px 'Playfair Display',serif;color:#55584d;transition:.2s}
-.brand:hover{background:var(--olive);color:white}
-.video-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.video-card{background:var(--white);border:1px solid var(--line);transition:.25s}
-.video-card:hover{transform:translateY(-5px);box-shadow:0 12px 28px #00000012}
-.video-thumb{height:190px;background:linear-gradient(135deg,#747c61,#b47a5e);display:flex;align-items:center;justify-content:center;color:white;font-size:38px}
-.video-info{padding:17px}
-.video-info h3{font-size:19px;margin-bottom:8px}
-.video-info a{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
-.categories{background:#ebe8df}
-.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.category-card{padding:35px 28px;background:var(--white);border:1px solid var(--line)}
-.category-card .number{color:var(--accent);font-size:11px;letter-spacing:2px}
-.category-card h3{font-size:29px;margin:15px 0 8px}
-.category-card p{font-size:13px;color:var(--muted)}
-.contact{background:var(--ink);color:white}
-.contact .eyebrow{color:#d9a58a}
-.contact h2{font-size:clamp(42px,6vw,65px);line-height:1.1;margin:14px 0}
-.contact p{color:#c5c4bb;max-width:570px;margin-bottom:25px}
-.contact .btn{background:var(--bg);color:var(--ink)}
-footer{padding:28px 0;color:var(--muted);font-size:12px}
-.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.social{display:flex;gap:18px}
-@media(max-width:800px){
-.hero-grid,.about-grid{grid-template-columns:1fr;gap:35px}
-.hero{padding:45px 0 60px}
-.hero-photo{height:430px}
-.about-image{height:400px}
-.brand-grid{grid-template-columns:repeat(3,1fr)}
-.video-grid{grid-template-columns:repeat(2,1fr)}
-.category-grid{grid-template-columns:1fr}
+:root {
+  --ink:#171714;
+  --paper:#f6f3ed;
+  --cream:#eae4d8;
+  --muted:#77756e;
+  --accent:#bd6d45;
+  --line:rgba(23,23,20,.14);
 }
-@media(max-width:540px){
-.wrap{width:calc(100% - 30px)}
-nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}
-.logo{font-size:24px}
-.links{order:3;width:100%;justify-content:space-between;gap:8px;font-size:10px}
-.hero h1{font-size:54px}
-.hero-photo{height:350px}
-.photo-note{left:8px}
-section{padding:60px 0}
-.brand-grid{grid-template-columns:repeat(2,1fr)}
-.brand{font-size:16px;min-height:78px}
-.video-grid{grid-template-columns:1fr 1fr;gap:10px}
-.video-thumb{height:130px}
-.video-info{padding:12px}
-.video-info h3{font-size:16px}
-.about-copy h2{font-size:36px}
-.stats{gap:22px}
-.footer-row{display:block}
-.social{margin-top:12px}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.6;
+}
+a {color:inherit;text-decoration:none}
+.wrap {width:min(1160px,calc(100% - 44px));margin:auto}
+
+.topbar {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+}
+.logo {font-weight:700;letter-spacing:.11em;font-size:17px}
+.logo span {color:var(--accent)}
+nav {
+  display:flex;
+  gap:28px;
+  font-size:12px;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+nav a:hover {color:var(--accent)}
+
+.hero {
+  padding:100px 0 88px;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:55px;
+  align-items:center;
+}
+.eyebrow {
+  font-size:11px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:700;
+}
+h1,h2,h3 {
+  font-family:'Playfair Display',serif;
+  font-weight:600;
+  line-height:1.08;
+}
+h1 {
+  font-size:clamp(52px,7.3vw,96px);
+  margin:18px 0 22px;
+  letter-spacing:-.045em;
+}
+h1 em {color:var(--accent);font-weight:500}
+.hero-copy {max-width:530px;color:#626057;font-size:16px}
+.actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:13px 20px;
+  border:1px solid var(--ink);
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:700;
+  transition:.2s;
+}
+.btn.dark {background:var(--ink);color:white}
+.btn:hover {background:var(--accent);border-color:var(--accent);color:white}
+
+.hero-art {
+  min-height:390px;
+  background:linear-gradient(145deg,#d8c7b4,#a77b5d 54%,#54453a);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:end;
+  padding:28px;
+  color:white;
+}
+.hero-art:before {
+  content:"";
+  position:absolute;
+  width:280px;height:280px;
+  border:1px solid rgba(255,255,255,.45);
+  border-radius:50%;
+  top:48px;left:50%;
+  transform:translateX(-50%);
+  box-shadow:0 0 0 24px rgba(255,255,255,.06),0 0 0 48px rgba(255,255,255,.05);
+}
+.hero-art:after {
+  content:"T";
+  position:absolute;
+  top:45px;left:50%;
+  transform:translateX(-50%);
+  font:italic 230px 'Playfair Display',serif;
+  color:rgba(255,255,255,.18);
+}
+.art-caption {
+  position:relative;z-index:1;
+  font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;
+}
+
+section {padding:86px 0;border-top:1px solid var(--line)}
+.section-head {
+  display:flex;
+  justify-content:space-between;
+  gap:25px;
+  align-items:end;
+  margin-bottom:34px;
+}
+h2 {
+  font-size:clamp(36px,5vw,56px);
+  margin:10px 0 0;
+  letter-spacing:-.03em;
+}
+.section-intro {max-width:430px;color:var(--muted);font-size:14px}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:60px;
+  align-items:center;
+}
+.profile-frame {
+  background:var(--cream);
+  padding:12px;
+  max-width:360px;
+}
+.profile-frame img {
+  display:block;
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  background:#ddd;
+}
+.about-copy p {color:#626057;max-width:610px}
+.stats {display:flex;gap:42px;margin-top:30px;flex-wrap:wrap}
+.stat strong {display:block;font:600 32px 'Playfair Display',serif}
+.stat span {
+  font-size:10px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+.category-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.category {
+  min-height:190px;
+  background:var(--ink);
+  color:white;
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.category:nth-child(2) {background:#8c6148}
+.category:nth-child(3) {background:#77786a}
+.category .big {font:600 35px 'Playfair Display',serif}
+.category small {
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  font-size:10px;
+  opacity:.8;
+}
+
+.reel-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+.reel-card {
+  min-height:205px;
+  padding:18px;
+  background:linear-gradient(145deg,#403b35,#191917);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:transform .2s;
+}
+.reel-card:nth-child(3n+2) {
+  background:linear-gradient(145deg,#9a6a4d,#4d3428);
+}
+.reel-card:nth-child(3n) {
+  background:linear-gradient(145deg,#77796a,#34372f);
+}
+.reel-card:hover {transform:translateY(-4px)}
+.reel-number {font-size:9px;letter-spacing:.15em;opacity:.75}
+.reel-play {
+  font-size:28px;
+  align-self:center;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:50%;
+  width:62px;height:62px;
+  display:grid;
+  place-items:center;
+  padding-left:4px;
+}
+.reel-link {
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  display:flex;
+  justify-content:space-between;
+}
+
+.brand-tools {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin-bottom:22px;
+}
+.search {
+  flex:1;
+  min-width:220px;
+  padding:14px 16px;
+  border:1px solid var(--line);
+  background:transparent;
+  font:inherit;
+  outline:none;
+}
+.search:focus {border-color:var(--accent)}
+.brand-count {
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.brand-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+}
+.brand {
+  border:1px solid var(--line);
+  padding:15px 14px;
+  min-height:66px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:13px;
+  transition:.2s;
+}
+.brand:after {content:"↗";color:var(--accent);font-size:12px}
+.brand:hover {background:var(--ink);color:white;border-color:var(--ink)}
+.no-results {display:none;color:var(--muted);padding:22px 0}
+
+.contact {background:var(--ink);color:white;border:0}
+.contact .section-intro {color:#b8b5ad}
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:start;
+}
+.contact-links {display:grid;gap:0}
+.contact-links a {
+  padding:17px 0;
+  border-bottom:1px solid rgba(255,255,255,.18);
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-size:14px;
+}
+.contact-links a:hover {color:#e3a17d}
+.socials {display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.socials a {
+  border:1px solid rgba(255,255,255,.35);
+  padding:10px 13px;
+  font-size:10px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.socials a:hover {background:white;color:var(--ink)}
+
+footer {
+  padding:24px 0;
+  background:var(--ink);
+  color:#aaa79f;
+  border-top:1px solid rgba(255,255,255,.16);
+  font-size:11px;
+}
+footer .wrap {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+@media(max-width:800px) {
+  nav {gap:13px;font-size:10px}
+  .hero {grid-template-columns:1fr;padding:70px 0}
+  .hero-art {min-height:280px}
+  .about-grid {grid-template-columns:1fr;gap:30px}
+  .profile-frame {max-width:300px}
+  .reel-grid {grid-template-columns:repeat(2,1fr)}
+  .brand-grid {grid-template-columns:repeat(2,1fr)}
+  .contact-grid {grid-template-columns:1fr}
+}
+@media(max-width:520px) {
+  .wrap {width:min(100% - 30px,1160px)}
+  .topbar {
+    min-height:70px;
+    align-items:flex-start;
+    padding:18px 0;
+    gap:15px;
+    flex-direction:column;
+  }
+  nav {width:100%;justify-content:space-between;gap:8px}
+  .hero {padding:58px 0}
+  section {padding:65px 0}
+  .section-head {display:block}
+  .section-intro {margin-top:16px}
+  .category-grid {grid-template-columns:1fr}
+  .category {min-height:140px}
+  .reel-grid {gap:9px}
+  .reel-card {min-height:175px;padding:13px}
+  .brand-grid {gap:7px}
+  .brand {font-size:12px;padding:12px 10px;min-height:60px}
+  .stats {gap:24px}
+  .contact-links a {font-size:12px}
 }
 </style>
 </head>
+
 <body>
 
-<header>
-<div class="wrap">
-<nav>
-<a class="logo" href="#home">tuktak<span>.</span>trolley</a>
-<div class="links">
-<a href="#about">About</a>
-<a href="#brands">Collaborations</a>
-<a href="#videos">Videos</a>
-<a href="#contact">Contact</a>
-</div>
-</nav>
-</div>
+<header class="wrap topbar">
+  <a class="logo" href="#home">TUKTAK <span>TROLLEY</span></a>
+  <nav aria-label="Main navigation">
+    <a href="#about">About</a>
+    <a href="#stories">Stories</a>
+    <a href="#brands">Collaborations</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<main id="home">
-<section class="hero">
-<div class="wrap hero-grid">
-<div>
-<div class="eyebrow">Food · Travel · Lifestyle</div>
-<h1>Discover.<br><em>Taste.</em><br>Explore.</h1>
-<p>A journal of memorable meals, beautiful destinations and everyday discoveries. We explore, experience and share stories worth remembering.</p>
-<div class="actions">
-<a class="btn" href="#videos">Watch our stories</a>
-<a class="btn outline" href="#about">About us</a>
+<main>
+
+<div class="wrap hero" id="home">
+  <div>
+    <div class="eyebrow">Food · Travel · Lifestyle</div>
+    <h1>Discover.<br><em>Taste.</em><br>Explore.</h1>
+    <p class="hero-copy">
+      A little curiosity, a lot of flavour. Tuktak Trolley explores places,
+      food and experiences worth sharing — one story at a time.
+    </p>
+    <div class="actions">
+      <a class="btn dark" href="#stories">Explore our stories</a>
+      <a class="btn" href="#contact">Work with us</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="art-caption">A journey of taste &amp; discovery</div>
+  </div>
 </div>
-</div>
-<div class="hero-photo">
-<img src="profile.jpg.jpg" alt="Tuktak Trolley profile">
-<div class="photo-note">Experiences worth sharing.</div>
-</div>
-</div>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="profile-frame">
+      <img src="profile.jpg.jpg" alt="Tuktak Trolley profile">
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow">The story behind the trolley</div>
+      <h2>Not just places.<br>Experiences.</h2>
+      <p>
+        Tuktak Trolley is a food, travel and lifestyle content platform
+        sharing discoveries from restaurants, cafés, destinations and
+        everyday experiences. We create engaging stories that help
+        audiences find their next place to visit and their next thing to try.
+      </p>
+      <div class="stats">
+        <div class="stat">
+          <strong>112K+</strong>
+          <span>Facebook community</span>
+        </div>
+        <div class="stat">
+          <strong>83+</strong>
+          <span>Brand &amp; place features</span>
+        </div>
+        <div class="stat">
+          <strong>08</strong>
+          <span>Featured reels</span>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<div class="ticker">Discover new places ✳ Taste new flavours ✳ Explore new stories</div>
+<section id="stories">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">What we share</div>
+        <h2>Our world, in three ways.</h2>
+      </div>
+      <p class="section-intro">
+        From memorable meals to new destinations, our content is about
+        finding the details that make an experience worth remembering.
+      </p>
+    </div>
 
-<section class="about" id="about">
-<div class="wrap about-grid">
-<div class="about-image">
-<img src="profile.jpg.jpg" alt="Tuktak Trolley">
-</div>
-<div class="about-copy">
-<div class="eyebrow">Our story</div>
-<h2>More than just a page. A world of experiences.</h2>
-<p>Tuktak Trolley is a food, travel and lifestyle content platform built around discovering interesting places and sharing memorable experiences.</p>
-<p>From restaurants and cafés to resorts, destinations and lifestyle discoveries, we bring experiences closer to our community through visual storytelling.</p>
-<div class="stats">
-<div class="stat"><strong>112K+</strong><span>Facebook community</span></div>
-<div class="stat"><strong>26+</strong><span>Brand collaborations</span></div>
-<div class="stat"><strong>8</strong><span>Featured reels</span></div>
-</div>
-<div class="actions">
-<a class="btn" href="https://www.facebook.com/tuktaktrolley" target="_blank" rel="noopener">Visit Facebook Page ↗</a>
-</div>
-</div>
-</div>
+    <div class="category-grid">
+      <div class="category">
+        <small>01 / Food</small>
+        <div class="big">A taste worth<br>talking about.</div>
+      </div>
+      <div class="category">
+        <small>02 / Travel</small>
+        <div class="big">Go somewhere<br>new.</div>
+      </div>
+      <div class="category">
+        <small>03 / Lifestyle</small>
+        <div class="big">Little moments.<br>Big memories.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:58px" class="section-head">
+      <div>
+        <div class="eyebrow">Watch our work</div>
+        <h2>Featured reels.</h2>
+      </div>
+      <p class="section-intro">
+        A selection of stories from the Tuktak Trolley community.
+        Tap any card to watch the original reel on Facebook.
+      </p>
+    </div>
+
+    <div class="reel-grid">
+
+      <a class="reel-card" href="https://www.facebook.com/reel/1023950713953299" target="_blank" rel="noopener noreferrer">
+        <span class="reel-number">FEATURED REEL · 01</span>
+        <span class="reel-play">▶</span>
+        <span class="reel-link">Watch on Facebook ↗</span>
+      </a>
+
+      <a class="reel-card" href="https://www.facebook.com/reel/1441276764074668" target="_blank" rel="noopener noreferrer">
+        <span class="reel-number">FEATURED REEL · 02</span>
+        <span class="reel-play">▶</span>
+        <span class="reel-link">Watch on Facebook ↗</span>
+      </a>
+
+      <a class="reel-card" href="https://www.facebook.com/reel/1800518967929061" target="_blank" rel="noopener noreferrer">
+        <span class="reel-number">FEATURED REEL · 03</span>
+        <span class="reel-play">▶</span>
+        <span class="reel-link">Watch on Facebook ↗</span>
+      </a>
+
+      <a class="reel-card" href="https://www.facebook.com/reel/2186313232298390" target="_blank" rel="noopener noreferrer">
+        <span class="reel-number">FEATURED REEL · 04</span>
+        <span class="reel-play">▶</span>
+        <span class="reel-link">Watch on Facebook ↗</span>
+      </a>
+
+      <a class="reel-card" href="https://www.facebook.com/reel/923461120853706" target="_blank" rel="noopener noreferrer">
+        <span class="reel-number">FEATURED REEL · 05</span>
+        <span class="reel-play">▶</span>
+        <span class="reel-link">Watch on Facebook ↗</span>
+      </a>
+
+      <a class="reel-card" href="https://www.facebook.com/reel/1798249371471207" target="_blank" rel="noopener noreferrer">
+        <span class="reel-number">FEATURED REEL · 06</span>
+        <span class="reel-play">▶</span>
+        <span class="reel-link">Watch on Facebook ↗</span>
+      </a>
+
+      <a class="reel-card" href="https://www.facebook.com/reel/4726683920943138" target="_blank" rel="noopener noreferrer">
+        <span class="reel-number">FEATURED REEL · 07</span>
+        <span class="reel-play">▶</span>
+        <span class="reel-link">Watch on Facebook ↗</span>
+      </a>
+
+      <a class="reel-card" href="https://www.facebook.com/reel/1816557566094942" target="_blank" rel="noopener noreferrer">
+        <span class="reel-number">FEATURED REEL · 08</span>
+        <span class="reel-play">▶</span>
+        <span class="reel-link">Watch on Facebook ↗</span>
+      </a>
+
+    </div>
+  </div>
 </section>
 
-<section class="brand-section" id="brands">
-<div class="wrap">
-<div class="heading">
-<div class="eyebrow">Our partnerships</div>
-<h2>Brands we've worked with.</h2>
-<p>Some of the wonderful places and brands we've had the opportunity to experience and collaborate with.</p>
-</div>
-<div class="brand-grid">
-<div class="brand">Renaissance</div>
-<div class="brand">Mati-Ta</div>
-<div class="brand">The Royal Garden</div>
-<div class="brand">Beyond Buffet</div>
-<div class="brand">Wowza</div>
-<div class="brand">The Grandeur</div>
-<div class="brand">Avano</div>
-<div class="brand">Udaipur Destination</div>
-<div class="brand">3D Art Gallery</div>
-<div class="brand">Koi The</div>
-<div class="brand">Nori</div>
-<div class="brand">Kori</div>
-<div class="brand">Runcha</div>
-<div class="brand">Dream Snow</div>
-<div class="brand">Ai Cha</div>
-<div class="brand">Shodeshi</div>
-<div class="brand">Food Avenue</div>
-<div class="brand">Barcode</div>
-<div class="brand">Zolio</div>
-<div class="brand">Urban Cafe</div>
-<div class="brand">Crimson Cup</div>
-<div class="brand">Domino's</div>
-<div class="brand">Resort Atlantis</div>
-<div class="brand">Airforce Basecamp</div>
-<div class="brand">Grand Bhawal Resort</div>
-<div class="brand">Green Model Park</div>
-</div>
-</div>
-</section>
+<section id="brands">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Places &amp; people we’ve featured</div>
+        <h2>Good company.</h2>
+      </div>
+      <p class="section-intro">
+        A growing collection of restaurants, cafés, destinations and
+        experiences featured across our content.
+      </p>
+    </div>
 
-<section id="videos">
-<div class="wrap">
-<div class="heading">
-<div class="eyebrow">Watch our work</div>
-<h2>Featured stories.</h2>
-<p>A selection of moments, places and experiences from our Facebook video collection.</p>
-</div>
-<div class="video-grid">
-<div class="video-card"><div class="video-thumb">▶</div><div class="video-info"><h3>Featured Story 01</h3><a href="https://www.facebook.com/reel/1023950713953299" target="_blank" rel="noopener">Watch on Facebook ↗</a></div></div>
-<div class="video-card"><div class="video-thumb">▶</div><div class="video-info"><h3>Featured Story 02</h3><a href="https://www.facebook.com/reel/1441276764074668" target="_blank" rel="noopener">Watch on Facebook ↗</a></div></div>
-<div class="video-card"><div class="video-thumb">▶</div><div class="video-info"><h3>Featured Story 03</h3><a href="https://www.facebook.com/reel/1800518967929061" target="_blank" rel="noopener">Watch on Facebook ↗</a></div></div>
-<div class="video-card"><div class="video-thumb">▶</div><div class="video-info"><h3>Featured Story 04</h3><a href="https://www.facebook.com/reel/2186313232298390" target="_blank" rel="noopener">Watch on Facebook ↗</a></div></div>
-<div class="video-card"><div class="video-thumb">▶</div><div class="video-info"><h3>Featured Story 05</h3><a href="https://www.facebook.com/reel/923461120853706" target="_blank" rel="noopener">Watch on Facebook ↗</a></div></div>
-<div class="video-card"><div class="video-thumb">▶</div><div class="video-info"><h3>Featured Story 06</h3><a href="https://www.facebook.com/reel/1798249371471207" target="_blank" rel="noopener">Watch on Facebook ↗</a></div></div>
-<div class="video-card"><div class="video-thumb">▶</div><div class="video-info"><h3>Featured Story 07</h3><a href="https://www.facebook.com/reel/4726683920943138" target="_blank" rel="noopener">Watch on Facebook ↗</a></div></div>
-<div class="video-card"><div class="video-thumb">▶</div><div class="video-info"><h3>Featured Story 08</h3><a href="https://www.facebook.com/reel/1816557566094942" target="_blank" rel="noopener">Watch on Facebook ↗</a></div></div>
-</div>
-<div class="actions">
-<a class="btn" href="https://www.facebook.com/tuktaktrolley" target="_blank" rel="noopener">Explore all videos ↗</a>
-</div>
-</div>
-</section>
+    <div class="brand-tools">
+      <input id="brandSearch" class="search" type="search"
+        placeholder="Search a brand or place..."
+        aria-label="Search brands">
+      <span class="brand-count">
+        <span id="visibleCount">83</span> / 83 listed
+      </span>
+    </div>
 
-<section class="categories">
-<div class="wrap">
-<div class="heading">
-<div class="eyebrow">Explore our world</div>
-<h2>Experiences we share.</h2>
-</div>
-<div class="category-grid">
-<div class="category-card"><div class="number">01 / FOOD</div><h3>Food & Flavours</h3><p>Restaurant discoveries, cafés, local favourites and memorable dining experiences.</p></div>
-<div class="category-card"><div class="number">02 / TRAVEL</div><h3>Places & Getaways</h3><p>Beautiful destinations, resorts, weekend escapes and travel inspiration.</p></div>
-<div class="category-card"><div class="number">03 / LIFESTYLE</div><h3>Everyday Lifestyle</h3><p>Style, culture, events and the little discoveries that make life interesting.</p></div>
-</div>
-</div>
+    <div class="brand-grid" id="brandGrid"></div>
+    <p class="no-results" id="noResults">
+      No matching names. Try another search.
+    </p>
+
+    <p style="font-size:11px;color:var(--muted);margin-top:18px">
+      Brand names are listed as places featured in our content;
+      inclusion does not imply an ongoing commercial partnership.
+    </p>
+  </div>
 </section>
 
 <section class="contact" id="contact">
-<div class="wrap">
-<div class="eyebrow">Let's create together</div>
-<h2>Have a story<br>to share?</h2>
-<p>For restaurant features, resort visits, brand collaborations and creative partnerships, connect with Tuktak Trolley.</p>
-<a class="btn" href="https://www.facebook.com/tuktaktrolley" target="_blank" rel="noopener">Connect with us ↗</a>
-</div>
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow">Let’s create something memorable</div>
+      <h2>Have a place<br>to share?</h2>
+      <p class="section-intro">
+        For collaborations, promotions, invitations and enquiries,
+        get in touch with Tuktak Trolley.
+      </p>
+
+      <div class="socials">
+        <a href="https://www.facebook.com/tuktaktrolley" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/tuktak_trolleyy/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@tuktaktrolley" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@tuktak.trolley" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+
+    <div class="contact-links">
+      <a href="mailto:tuktaktrolley@gmail.com">
+        <span>Email</span>
+        <span>tuktaktrolley@gmail.com ↗</span>
+      </a>
+      <a href="https://wa.me/8801980479492" target="_blank" rel="noopener">
+        <span>WhatsApp</span>
+        <span>+880 1980-479492 ↗</span>
+      </a>
+      <a href="https://www.facebook.com/tuktaktrolley" target="_blank" rel="noopener">
+        <span>Facebook Page</span>
+        <span>Visit page ↗</span>
+      </a>
+    </div>
+  </div>
 </section>
+
 </main>
 
 <footer>
-<div class="wrap footer-row">
-<span>© <span id="year"></span> Tuktak Trolley. Discover. Taste. Explore.</span>
-<div class="social">
-<a href="https://www.facebook.com/tuktaktrolley" target="_blank" rel="noopener">Facebook ↗</a>
-<a href="#brands">Collaborations</a>
-<a href="#contact">Contact</a>
-</div>
-</div>
+  <div class="wrap">
+    <span>© <span id="year"></span> Tuktak Trolley. All rights reserved.</span>
+    <span>Discover. Taste. Explore.</span>
+  </div>
 </footer>
+
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();
+const brands = [
+"Renaissance",
+"Mati-Ta",
+"The Royal Garden",
+"Beyond Buffet",
+"Wowza",
+"The Grandeur",
+"Avano",
+"Udaipur Destination",
+"3D Art Gallery",
+"Koi The",
+"Nori",
+"Kori",
+"Runcha",
+"Dream Snow",
+"Ai Cha",
+"Shodeshi",
+"Food Avenue",
+"Barcode",
+"Zolio",
+"Urban Cafe",
+"Crimson Cup",
+"Domino's",
+"Resort Atlantis",
+"Airforce Basecamp",
+"Grand Bhawal Resort",
+"Green Model Park",
+"Go Cart",
+"Chef's Table",
+"Interior Studio",
+"KathKoyla",
+"Unique Flavors",
+"Riso",
+"Doner Lounge",
+"Shahi Bangla",
+"Aharika",
+"Doppio Cafe",
+"Yamzo",
+"Ocean Basket",
+"Bali",
+"Phd Fuchkawala",
+"Gyro Bhai",
+"Ginza",
+"Aroma Roasters",
+"Pizza Hero",
+"Central Park",
+"Gojo Ramen",
+"Dhaka Regancy Hotel",
+"Royal Cuisine",
+"Santorini By kitchen",
+"Wok Up",
+"Yaki",
+"Horais Dine",
+"Joyotri",
+"Dream Cafe",
+"Jheel Masteria",
+"Labraa",
+"Mars Cafe & Bistro",
+"Kyoto",
+"Hawa Rooftop",
+"Privee",
+"Laam",
+"Garden Bistro",
+"Jassy's Courtside Shubornogram",
+"Nook",
+"Roadside Kitchen",
+"Clays Bd",
+"Hungry Hub",
+"Soi 71",
+"Turkey Bliss",
+"The Bubbles",
+"Savor",
+"Fork Wave",
+"Wrapick",
+"Jatra Biroti",
+"Banglaiana Voj",
+"Cha & Chill",
+"Amra Amrai",
+"Tajine Nawab Cuisine",
+"Glitz",
+"Matir Ghor",
+"Fisherman",
+"Bashanto Bilash",
+"C Paris"
+];
+
+const grid = document.getElementById('brandGrid');
+const search = document.getElementById('brandSearch');
+const count = document.getElementById('visibleCount');
+const empty = document.getElementById('noResults');
+
+function renderBrands(query = '') {
+  const filtered = brands.filter(name =>
+    name.toLowerCase().includes(query.trim().toLowerCase())
+  );
+
+  grid.innerHTML = filtered.map(name => {
+    const safeName = name.replace(/[&<>"']/g, char => ({
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
+    }[char]));
+
+    return `<div class="brand"><span>${safeName}</span></div>`;
+  }).join('');
+
+  count.textContent = filtered.length;
+  empty.style.display = filtered.length ? 'none' : 'block';
+}
+
+search.addEventListener('input', event => {
+  renderBrands(event.target.value);
+});
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+renderBrands();
 </script>
+
 </body>
 </html>
